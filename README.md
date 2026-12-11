@@ -15,6 +15,22 @@ automatically via GitHub Actions.
 - 📰 RSS feed + sitemap
 - ⚡ Ships zero JavaScript by default — just fast HTML and CSS
 
+## Agent surface
+
+AI agents get a first-class view of this blog, generated at build time by
+`scripts/agent-surface.mjs` (using
+[agentgate](https://github.com/bdbrown4/agentgate)):
+
+- `/llms.txt` - a markdown map of every post for language models
+- `/.well-known/ai-catalog.json` - machine-readable index of the site, its
+  posts, the RSS feed and the browser tools (also advertised in `robots.txt`
+  via an `Agentmap:` line)
+- `/webmcp.js` - browser-side tools registered with WebMCP:
+  `search_posts`, `get_post`, `list_tags`
+
+GitHub Pages is static hosting, so there are no HTTP MCP/A2A protocol
+endpoints here - the tools run in the visitor's browser instead.
+
 ## Writing a new post
 
 Create a Markdown file in `src/content/blog/`. The filename becomes the URL

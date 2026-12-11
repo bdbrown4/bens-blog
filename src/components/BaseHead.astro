@@ -20,6 +20,8 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
 <meta name="generator" content={Astro.generator} />
 
 <link rel="sitemap" href={href('/sitemap-index.xml')} />
+<link rel="ai-catalog" href={href('/.well-known/ai-catalog.json')} />
+<script src={href('/webmcp.js')} defer></script>
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={rssURL} />
 <link rel="canonical" href={canonicalURL} />
 
