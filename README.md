@@ -13,23 +13,24 @@ automatically via GitHub Actions.
 - 🌗 Light + dark mode (remembers your choice)
 - ⏱️ Automatic reading-time estimates
 - 📰 RSS feed + sitemap
-- ⚡ Ships zero JavaScript by default — just fast HTML and CSS
+- ⚡ Static HTML pages with lightweight theme and browser tool scripts
 
 ## Agent surface
 
-AI agents get a first-class view of this blog, generated at build time by
-`scripts/agent-surface.mjs` (using
-[agentgate](https://github.com/bdbrown4/agentgate)):
+After Astro builds the pages, `scripts/agent-surface.mjs` uses
+[AgentGate](https://github.com/bdbrown4/agentgate) to publish discovery files
+under the GitHub Pages project path, `/bens-blog/`.
 
-- `/llms.txt` - a markdown map of every post for language models
-- `/.well-known/ai-catalog.json` - machine-readable index of the site, its
-  posts, the RSS feed and the browser tools (also advertised in `robots.txt`
-  via an `Agentmap:` line)
-- `/webmcp.js` - browser-side tools registered with WebMCP:
-  `search_posts`, `get_post`, `list_tags`
+- [llms.txt](https://bdbrown4.github.io/bens-blog/llms.txt) lists published posts and their URLs.
+- The [AI Catalog](https://bdbrown4.github.io/bens-blog/.well-known/ai-catalog.json)
+  links to HTML articles, the RSS feed, llms.txt and the browser tools.
+  Each page advertises both discovery files in its HTML head.
+- [webmcp.js](https://bdbrown4.github.io/bens-blog/webmcp.js) registers
+  `search_posts`, `get_post` and `list_tags` with a supported WebMCP browser.
+  These read-only tools query the published post index locally.
 
-GitHub Pages is static hosting, so there are no HTTP MCP/A2A protocol
-endpoints here - the tools run in the visitor's browser instead.
+GitHub Pages serves static files. This project has no remote MCP or A2A server.
+Clients checking only the domain root will miss the project-level catalog.
 
 ## Writing a new post
 
@@ -52,12 +53,13 @@ work on it. Commit and push, and it goes live within a couple of minutes.
 
 ## Running it locally
 
-You'll need [Node.js](https://nodejs.org) 18.20+ (or 20.3+ / 22+).
+You'll need [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```bash
 npm install      # install dependencies (first time only)
 npm run dev      # start the dev server at http://localhost:4321/bens-blog
 npm run build    # build the production site into dist/
+npm test         # build and verify static discovery links and WebMCP tools
 npm run preview  # preview the production build locally
 ```
 

@@ -7,13 +7,14 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build && node scripts/agent-surface.mjs",
+    "test": "npm run build && node --test scripts/agent-surface.test.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",
     "@astrojs/sitemap": "^3.7.3",
-    "@bdbrown4/agentgate": "^2.1.0",
+    "@bdbrown4/agentgate": "3.7.0",
     "astro": "^6.4.2"
   }
 }
